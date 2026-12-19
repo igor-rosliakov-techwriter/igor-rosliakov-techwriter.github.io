@@ -1,42 +1,79 @@
-/**
- * Internal resolved configuration used throughout the codebase.
- *
- * Prefer editing `astro-paper.config.ts` instead of this file. This module exists to
- * apply defaults and expose a fully-resolved config shape (`ResolvedAstroPaperConfig`).
- */
-import userConfig from "@/astro-paper.config";
-import type { ResolvedAstroPaperConfig } from "./types/config";
-import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
+// src/config.ts — single entry point for site settings. Everything site-specific lives here; never hardcode in components.
+export const site = {
+  name: '*Lock Docs', // the site's name: header, titles, feed
+  description: 'Documenting things that don\'t come with documentation.',
+  url: 'https://igor-rosliakov-techwriter.github.io',
+  locale: 'en', // BCP 47, e.g. 'en', 'ko'
+  author: 'Igor Rosliakov', // Fictional demo author. Replace with your name
+  defaultOgImage: '/og-default.png',
+} as const;
 
-const DEFAULT_OG_IMAGE = "default-og.jpg";
+export const nav = {
+  header: [
+    { label: 'Docs', href: '/posts' },
+    { label: 'About', href: '/about' },
+  ],
+} as const;
 
-const config: ResolvedAstroPaperConfig = {
-  site: {
-    ...userConfig.site,
-    ogImage: userConfig.site.ogImage ?? DEFAULT_OG_IMAGE,
-    lang: userConfig.site.lang ?? "en",
-    timezone: userConfig.site.timezone ?? "UTC",
-    dir: userConfig.site.dir ?? "ltr",
-    googleVerification:
-      userConfig.site.googleVerification || PUBLIC_GOOGLE_SITE_VERIFICATION,
-  },
-  posts: {
-    perPage: userConfig.posts?.perPage ?? 4,
-    perIndex: userConfig.posts?.perIndex ?? 4,
-    // Deprecated and unused. Not read from userConfig, so builds don't warn about it.
-    scheduledPostMargin: 15 * 60 * 1000,
-  },
-  features: {
-    lightAndDarkMode: userConfig.features?.lightAndDarkMode ?? true,
-    dynamicOgImage: userConfig.features?.dynamicOgImage ?? true,
-    showArchives: userConfig.features?.showArchives ?? true,
-    showBackButton: userConfig.features?.showBackButton ?? true,
-    editPost: userConfig.features?.editPost ?? { enabled: false },
-    search: userConfig.features?.search ?? "pagefind",
-    toc: userConfig.features?.toc ?? true,
-  },
-  socials: userConfig.socials ?? [],
-  shareLinks: userConfig.shareLinks ?? [],
+export const seo = {
+  titleTemplate: `%s · ${site.name}`,
+  twitterHandle: '',
+  jsonLd: { type: 'Person' as 'Person' | 'Organization', name: site.author },
 };
 
-export default config;
+// The Gloss: handwritten margin notes and marks.
+export const gloss = {
+  // Footnotes ([^1]) as handwritten notes in the margin. false: an ordinary footnote list.
+  marginNotes: true,
+  // Home page opening line. ==text== highlights, ++text++ draws an underline.
+  intro: 'Take a look at this ==like a technical writer.==',
+  // One handwritten line under it. Empty string to leave it out.
+  introNote: 'writing here since xx.2026',
+  homePosts: 7,
+};
+
+export const features = {
+  darkMode: true,
+};
+
+export const analytics = {
+  provider: null as null | 'plausible' | 'ga4' | 'umami',
+  id: '',
+  // Self-hosted Plausible or Umami: the origin serving the script, no trailing slash.
+  // Empty means the hosted service. GA4 ignores it.
+  host: '',
+};
+
+// Every word the theme prints, in one place: translate these and set site.locale, which also
+// sets the language of dates and numbers. Counts are functions, so plurals stay right:
+// essays: (count) => `${count} Essays`.
+const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+export const ui = {
+  skipToContent: 'Skip to content',
+  mainNav: 'Main', // read out for the header links
+  rss: 'RSS',
+  theme: { name: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
+  minutes: (count: number) => `${count} min`, // a list row
+  minutesRead: (count: number) => `${count} min read`, // under a title, and on its social card
+  words: (count: string) => `${count} words`, // count arrives formatted: 1,794
+  updated: 'updated',
+  recentEssays: 'Recent docs', // read out before the home list
+  allEssays: (count: number) => `All ${count} essays`,
+  archive: {
+    title: 'Docs',
+    description: (count: number) => `All ${count} docs, newest first.`,
+    count: (count: number) => `${n(count, 'doc', 'docs')}, newest first.`,
+  },
+  filedUnder: 'Filed under',
+  moreEssays: 'More docs', // read out for the earlier/later links
+  earlier: 'Earlier',
+  later: 'Later',
+  note: (number: number) => `Note ${number}`, // read out for a margin note's number
+  notFound: {
+    title: 'Page not found',
+    text: 'This page is not here. It may have moved, or never existed.',
+    hand: 'try the list of docs instead',
+    allEssays: 'All essays',
+    home: 'Home',
+  },
+};

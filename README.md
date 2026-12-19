@@ -1,166 +1,83 @@
-# AstroPaper 📄
+# Gloss
 
-![AstroPaper](public/default-og.jpg)
-[![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)](https://www.figma.com/community/file/1356898632249991861)
-![Typescript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![GitHub](https://img.shields.io/github/license/satnaing/astro-paper?color=%232F3741&style=for-the-badge)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white&style=for-the-badge)](https://conventionalcommits.org)
-[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg?style=for-the-badge)](http://commitizen.github.io/cz-cli/)
+An Astro theme for a personal blog of long essays: a book page, a wide margin, and your footnotes written in it by hand. Free and MIT-licensed.
 
-AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro blog theme. This theme is designed and crafted based on [my personal blog](https://satnaing.dev/blog).
+[Live demo](https://gloss-free.ondelva.com) · [Pro demo](https://gloss.ondelva.com) ·
+[Get Pro](https://buy.polar.sh/polar_cl_hPrXyP9mUZP6xdiLYiPQNqpzpUWuE5gGLQ90t41idL8?utm_source=github)
 
-Read [the blog posts](https://astro-paper.pages.dev/posts/) or check [the README Documentation Section](#-documentation) for more info.
+What's new: [release notes](https://github.com/ondelva/astro-theme-gloss/releases) · [changelog in the demo](https://gloss-free.ondelva.com/whats-new/)
 
-## 🔥 Features
+![Gloss: a long essay with handwritten notes in the margin](docs/screenshots/home-light.png)
 
-- [x] type-safe markdown
-- [x] super fast performance
-- [x] accessible (Keyboard/VoiceOver)
-- [x] responsive (mobile ~ desktops)
-- [x] SEO-friendly
-- [x] light & dark mode
-- [x] static search ([Pagefind](https://pagefind.app/))
-- [x] draft posts & pagination
-- [x] sitemap & rss feed
-- [x] MDX support
-- [x] table of contents beside posts
-- [x] followed best practices
-- [x] highly customizable
-- [x] dynamic OG image generation for blog posts ([Blog Post](https://astro-paper.pages.dev/posts/dynamic-og-image-generation-in-astropaper-blog-posts/))
-- [x] i18n ready
+## What it is
 
-_Note: I've tested screen-reader accessibility of AstroPaper using **VoiceOver** on Mac and **TalkBack** on Android. I couldn't test all other screen-readers out there. However, accessibility enhancements in AstroPaper should be working fine on others as well._
+Gloss is for people who write essays and want them to read like a page someone has been reading with a pencil. The text is set in a book face at a comfortable measure. To its right is a margin, and that is where the theme keeps its character: your footnotes appear there in handwriting, beside the paragraph they belong to. A highlighter stroke and a pencil underline are two keystrokes away in Markdown. One pencil colour, one highlighter, no cards, no shadows.
 
-## ✅ Lighthouse Score
+**The gloss** is what it is built around. Write footnotes the way Markdown always has, `[^1]`, and Gloss moves each one into the margin next to the paragraph that mentions it. On a phone the note sits under its paragraph with a pencil rule. Long notes switch to small print, because nobody wants to read a paragraph of handwriting. Turn it off with one setting and you have ordinary footnotes again.
 
-<p align="center">
-  <a href="https://pagespeed.web.dev/report?url=https%3A%2F%2Fastro-paper.pages.dev%2F&form_factor=desktop">
-    <img width="710" alt="AstroPaper Lighthouse Score" src="AstroPaper-lighthouse-score.svg">
-  </a>
-</p>
+## Features
 
-## 🚀 Project Structure
+- Astro 7 + Tailwind CSS v4, static output; the only client-side JavaScript is the theme toggle and the margin-note spacing
+- Footnotes as handwritten margin notes, numbered in reading order, under the paragraph on small screens
+- `==highlight==` and `++pencil underline++` in Markdown, and in the home page's opening line
+- A home page with an opening line and a handwritten note, an archive by year, an About page with margin notes too
+- Word counts and reading times, RSS, sitemap, structured data
+- Dark mode, responsive from 360px, Lighthouse 95+ on all four categories, checked in CI
+- Type-safe content collection (Markdown and MDX), and `AGENTS.md` for Claude Code / Cursor
 
-Inside of AstroPaper, you'll see the following folders and files:
+## Quick start
 
-```bash
-/
-├── public/
-│   ├── pagefind/          # auto-generated on build
-│   ├── favicon.svg
-│   └── default-og.jpg
-├── src/
-│   ├── assets/
-│   │   ├── icons/
-│   │   └── images/
-│   ├── components/
-│   ├── content/
-│   │   ├── pages/
-│   │   │   └── about.md
-│   │   └── posts/
-│   │       └── some-blog-posts.md
-│   ├── i18n/
-│   ├── layouts/
-│   ├── pages/
-│   ├── scripts/
-│   ├── styles/
-│   ├── types/
-│   ├── utils/
-│   ├── config.ts
-│   └── content.config.ts
-├── astro-paper.config.ts  # user-defined configurations
-└── astro.config.ts
-```
+You need Node.js 22.12+ and pnpm 9 or newer (`npm i -g pnpm`). `package.json` pins the exact pnpm version, and pnpm 10+ switches to it on its own.
 
-All blog posts are stored in the `src/content/posts/` directory. You can organise posts into subdirectories — the subdirectory name becomes part of the post URL.
-
-## 📖 Documentation
-
-Documentation can be read in two formats\_ _markdown_ & _blog post_.
-
-- Configuration - [markdown](src/content/posts/how-to-configure-astropaper-theme.md) | [blog post](https://astro-paper.pages.dev/posts/how-to-configure-astropaper-theme/)
-- Add Posts - [markdown](src/content/posts/adding-new-post.md) | [blog post](https://astro-paper.pages.dev/posts/adding-new-posts-in-astropaper-theme/)
-- Customize Color Schemes - [markdown](src/content/posts/customizing-astropaper-theme-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/customizing-astropaper-theme-color-schemes/)
-- Predefined Color Schemes - [markdown](src/content/posts/predefined-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/predefined-color-schemes/)
-
-## 💻 Tech Stack
-
-**Main Framework** - [Astro](https://astro.build/)  
-**Type Checking** - [TypeScript](https://www.typescriptlang.org/)  
-**Styling** - [TailwindCSS](https://tailwindcss.com/)  
-**UI/UX** - [Figma Design File](https://www.figma.com/community/file/1356898632249991861)  
-**Static Search** - [Pagefind](https://pagefind.app/)  
-**Icons** - [Tablers](https://tabler-icons.io/)  
-**Code Formatting** - [Prettier](https://prettier.io/)  
-**Deployment** - [Cloudflare Pages](https://pages.cloudflare.com/)  
-**Linting** - [ESLint](https://eslint.org)  
-**Dynamic OG images** - [Satori](https://github.com/vercel/satori) + [Sharp](https://sharp.pixelplumbing.com/) + [Astro Fonts](https://docs.astro.build/en/guides/fonts/)
-
-## 👨🏻‍💻 Running Locally
-
-You can start using this project locally by running the following command in your desired directory:
-
-```bash
-# pnpm
-pnpm create astro@latest --template satnaing/astro-paper
-
-# pnpm
-pnpm create astro@latest -- --template satnaing/astro-paper
-
-# yarn
-yarn create astro --template satnaing/astro-paper
-
-# bun
-bun create astro@latest -- --template satnaing/astro-paper
-```
-
-Then start the project by running the following commands:
-
-```bash
-# install dependencies if you haven't done so in the previous step.
+```sh
+pnpm create astro@latest my-site -- --template ondelva/astro-theme-gloss
+cd my-site
 pnpm install
-
-# start running the project
 pnpm dev
 ```
 
-## Google Site Verification (optional)
+`pnpm dev` also serves `/styleguide`: every colour token, the type sizes, and a sample essay with its margin notes. It is not part of a build.
 
-You can add your [Google Site Verification HTML tag](https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag) by setting `site.googleVerification` in `astro-paper.config.ts`:
+## Configure
 
-```ts file="astro-paper.config.ts"
-export default defineAstroPaperConfig({
-  site: {
-    // ...
-    googleVerification: "your-google-site-verification-value",
-  },
-  // ...
-});
-```
+Everything site-specific lives in `src/config.ts`: your name, the URL, the home page's opening line, the switches. Colours are tokens you override in `src/styles/theme.css`.
 
-> See [this discussion](https://github.com/satnaing/astro-paper/discussions/334#discussioncomment-10139247) for adding AstroPaper to the Google Search Console.
+- [docs/content.md](docs/content.md): writing a post, margin notes, the hand marks
+- [docs/customization.md](docs/customization.md): every config group, the tokens, fonts, the footer credit
+- [docs/deploy.md](docs/deploy.md): build, hosting, CI
 
-## 🧞 Commands
+## Deploy
 
-All commands are run from the root of the project, from a terminal:
+Static output. Works on Cloudflare, Vercel, Netlify and GitHub Pages. One click and the host clones this repository into your account, builds it and puts it online:
 
-| Command          | Action                                                                                                                           |
-| :--------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`   | Installs dependencies                                                                                                            |
-| `pnpm dev`       | Starts local dev server at `localhost:4321`                                                                                      |
-| `pnpm build`     | Type-checks, builds the site, runs Pagefind indexing, and copies the index to `public/pagefind/`                                 |
-| `pnpm preview`   | Preview your build locally, before deploying                                                                                     |
-| `pnpm sync`      | Generates TypeScript types for all Astro modules. [Learn more](https://docs.astro.build/en/reference/cli-reference/#astro-sync). |
-| `pnpm astro ...` | Run CLI commands like `astro add`, `astro check`                                                                                 |
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ondelva/astro-theme-gloss)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/ondelva/astro-theme-gloss)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/ondelva/astro-theme-gloss)
 
-## ✨ Feedback & Suggestions
+Set `SITE_URL` to your address afterwards. See [docs/deploy.md](docs/deploy.md).
 
-If you have any suggestions/feedback, you can contact me via [my email](mailto:satnaingdev+astropaper@gmail.com). Alternatively, feel free to open an issue if you find bugs or want to request new features.
+## Free vs Pro
 
-## 📜 License
+The free edition is a finished essay blog with margin notes. Pro adds ways to find, mark up and keep up with what you write:
+see it at [gloss.ondelva.com](https://gloss.ondelva.com), and
+[buy it here](https://buy.polar.sh/polar_cl_hPrXyP9mUZP6xdiLYiPQNqpzpUWuE5gGLQ90t41idL8?utm_source=github): $49 for one person, $129 for a team of up to ten.
 
-Licensed under the MIT License, Copyright © 2026
+|                | Free                             | Pro                                                                                |
+| -------------- | -------------------------------- | ---------------------------------------------------------------------------------- |
+| Pages          | Home, post, archive, about, 404  | + topics, reading log, search                                                      |
+| Margin notes   | ✓                                | ✓ + contents in the margin                                                         |
+| Hand marks     | `==highlight==`, `++underline++` | + `<Circle>`, `<Struck>`, `<Insert>`, `<Bracket>`, `<Margin>`, a start-here circle |
+| Series         | –                                | ✓                                                                                  |
+| Search         | –                                | Pagefind, margin notes included                                                    |
+| Subscribe      | –                                | Buttondown form, Giscus comments                                                   |
+| Share cards    | One default image                | One per post, with its handwritten note                                            |
+| Colour presets | 1                                | 4                                                                                  |
+| Font pairings  | 1                                | 2                                                                                  |
+| License        | MIT                              | Commercial, unlimited end products                                                 |
+| Footer credit  | One line, easy to remove         | None                                                                               |
+| Support        | GitHub Issues                    | Email (im@ondelva.com), 2 business days                                            |
 
----
+## License
 
-Made with 🤍 by [Sat Naing](https://satnaing.dev) 👨🏻‍💻 and [contributors](https://github.com/satnaing/astro-paper/graphs/contributors).
+MIT, see [LICENSE](LICENSE).
+Third-party assets: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)

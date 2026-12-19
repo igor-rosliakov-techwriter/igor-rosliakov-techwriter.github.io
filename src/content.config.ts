@@ -1,42 +1,24 @@
-import { defineCollection } from "astro:content";
-import { z } from "astro/zod";
-import { glob } from "astro/loaders";
-import config from "@/config";
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
-export const BLOG_PATH = "src/content/posts";
-
+// One file per post. The filename is the URL: /posts/<filename>.
+// Not fields, computed in src/lib/posts.ts: word count, reading time, year grouping.
+// Footnotes ([^1]) in the body become margin notes (src/lib/gloss-plugin.ts).
 const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
+  loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
   schema: ({ image }) =>
     z.object({
-      author: z.string().default(config.site.author),
-      pubDatetime: z.date(),
-      modDatetime: z.date().optional().nullable(),
       title: z.string(),
-      featured: z.boolean().optional(),
-      draft: z.boolean().optional(),
-      tags: z.array(z.string()).default(["others"]),
-      ogImage: image().or(z.string()).optional(),
-      description: z.string(),
-      canonicalURL: z.string().optional(),
-      hideEditPost: z.boolean().optional(),
-      hideToc: z.boolean().optional(),
-      // An empty value means "not set", so the site timezone applies.
-      timezone: z
-        .string()
-        .optional()
-        .transform(tz => tz || undefined),
+      description: z.string(), // the italic line under the title; also the meta description
+      date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
+      // One short handwritten line next to the post in lists, e.g. "start here if you're new".
+      note: z.string().max(60).optional(),
+      tags: z.array(z.string()).default([]),
+      ogImage: image().optional(), // absent: site.defaultOgImage
+      draft: z.boolean().default(false),
     }),
 });
 
-const pages = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/pages" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    ogImage: z.string().optional(),
-    canonicalURL: z.string().optional(),
-  }),
-});
-
-export const collections = { posts, pages };
+export const collections = { posts };

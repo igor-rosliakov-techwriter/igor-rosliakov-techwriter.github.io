@@ -1,22 +1,14 @@
-import eslintPluginAstro from "eslint-plugin-astro";
-import tsParser from "@typescript-eslint/parser";
+import tseslint from 'typescript-eslint';
+import astro from 'eslint-plugin-astro';
 
 export default [
-  ...eslintPluginAstro.configs.recommended,
+  { ignores: ['dist/', '.astro/', 'node_modules/'] },
+  ...tseslint.configs.recommended,
+  ...astro.configs.recommended,
+  // Lighthouse CI config is CommonJS by extension, so require() is correct there.
   {
-    files: ["**/*.astro"],
-    languageOptions: {
-      parserOptions: {
-        parser: tsParser,
-      },
-    },
+    files: ['**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
-  {
-    files: ["**/*.ts", "**/*.tsx"],
-    languageOptions: {
-      parser: tsParser,
-    },
-  },
-  { rules: { "no-console": "error" } },
-  { ignores: ["dist/**", ".astro/**", "public/pagefind/**"] },
 ];

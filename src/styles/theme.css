@@ -1,34 +1,24 @@
-/* Register design tokens for Tailwind v4 */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
-}
+/*
+  theme.css -- your overrides. This is the file to edit to retheme the site.
 
-/* Light theme values */
-:root,
-[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
-}
+  Every token lives in src/styles/tokens.css with its default value. Declarations
+  here are unlayered, so they win without specificity tricks.
 
-/* Dark theme values */
-[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  Colors are defined with light-dark(). Overriding with a plain color changes
+  light and dark mode at once; use light-dark(<light>, <dark>) to keep them apart.
+  Webfonts are loaded in astro.config.mjs; use overrides here for system fonts.
+
+  Changing --primary yourself? The ++underline++ stroke is an SVG that cannot read it: copy
+  the --hand-line block from src/styles/gloss.css and change the two stroke colours.
+
+  Example:
+
+  :root {
+    --primary: light-dark(#8c1f2f, #e08792);
+    --font-body: Charter, 'Iowan Old Style', Georgia, serif;
+    --radius: 0;
+  }
+*/
+
+:root {
 }

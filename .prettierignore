@@ -1,17 +1,4 @@
-# Ignore everything
-/*
+dist/
 
-# Except these files & folders
-!/src
-!/public
-!/.github
-!tsconfig.json
-!astro.config.ts
-!package.json
-!.prettierrc
-!eslint.config.js
-!README.md
-!.vscode
-
-# Ignore MDX files
-*.mdx
+# pnpm writes this; Prettier rewrites every line of it and pnpm writes it back.
+pnpm-lock.yaml
