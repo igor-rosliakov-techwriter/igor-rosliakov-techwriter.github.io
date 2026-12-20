@@ -12,7 +12,7 @@ import { site, ui } from '../config';
 type Props = ComponentProps<typeof SEO>;
 ---
 
-<html lang={Astro.currentLocale ?? site.locale}>
+<html lang={Astro.currentLocale ?? site.locale} prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
