@@ -8,6 +8,8 @@ tags: []
 ogImage: ./images/test-eno.jpg
 ---
 
+![Test illustration](./images/test.jpg)
+
 Once in 江ノ島、summer 2026.
 
 ## The standard Lorem Ipsum passage, used since 1966
