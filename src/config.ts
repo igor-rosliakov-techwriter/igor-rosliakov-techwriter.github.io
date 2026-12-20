@@ -1,6 +1,6 @@
 // src/config.ts — single entry point for site settings. Everything site-specific lives here; never hardcode in components.
 export const site = {
-  name: '*Lock Docs', // the site's name: header, titles, feed
+  name: '#Lock Docs', // the site's name: header, titles, feed
   description: 'Documenting things that don\'t come with documentation.',
   url: 'https://igor-rosliakov-techwriter.github.io',
   locale: 'en', // BCP 47, e.g. 'en', 'ko'
